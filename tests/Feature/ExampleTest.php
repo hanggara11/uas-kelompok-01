@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\Gekya;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */
@@ -29,5 +32,60 @@ class ExampleTest extends TestCase
                 ->assertSeeText($name)
                 ->assertSeeText('Belum diisi');
         }
+    }
+
+    public function test_gekya_biodata_can_be_created_updated_and_deleted(): void
+    {
+        $this->post('/gekya', [
+            'birth_place' => 'Jakarta',
+            'birth_date' => '2004-05-10',
+            'gender' => 'Perempuan',
+            'address' => 'Jl. Mawar',
+            'education' => 'Universitas Indonesia',
+            'hobby' => 'Membaca',
+        ])->assertRedirect('/gekya');
+
+        $gekya = Gekya::first();
+        $this->assertNotNull($gekya);
+        $this->assertSame('Jakarta', $gekya->birth_place);
+
+        $this->put("/gekya/{$gekya->id}", [
+            'birth_place' => 'Bandung',
+            'birth_date' => '2004-05-11',
+            'gender' => 'Perempuan',
+            'address' => 'Jl. Melati',
+            'education' => 'Institut Teknologi Bandung',
+            'hobby' => 'Menulis',
+        ])->assertRedirect('/gekya');
+
+        $this->assertDatabaseHas('gekya_profiles', [
+            'id' => $gekya->id,
+            'birth_place' => 'Bandung',
+            'education' => 'Institut Teknologi Bandung',
+        ]);
+
+        $this->delete("/gekya/{$gekya->id}")
+            ->assertRedirect('/gekya');
+
+        $this->assertDatabaseMissing('gekya_profiles', ['id' => $gekya->id]);
+    }
+
+    public function test_gekya_biodata_rejects_invalid_input_and_duplicate_profiles(): void
+    {
+        $this->from('/gekya')
+            ->post('/gekya', ['birth_place' => str_repeat('a', 101)])
+            ->assertRedirect('/gekya')
+            ->assertSessionHasErrors('birth_place');
+
+        $this->assertDatabaseCount('gekya_profiles', 0);
+
+        Gekya::create(['birth_place' => 'Jakarta']);
+
+        $this->from('/gekya')
+            ->post('/gekya', ['birth_place' => 'Bandung'])
+            ->assertRedirect('/gekya')
+            ->assertSessionHasErrors('profile');
+
+        $this->assertDatabaseCount('gekya_profiles', 1);
     }
 }

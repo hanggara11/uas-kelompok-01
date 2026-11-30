@@ -22,4 +22,7 @@ Route::get('/', function () {
 
 Route::get('/hanggara', [HanggaraController::class, 'index'])->name('profiles.hanggara');
 Route::get('/gekya', [GekyaController::class, 'index'])->name('profiles.gekya');
+Route::post('/gekya', [GekyaController::class, 'store'])->name('profiles.gekya.store');
+Route::put('/gekya/{gekya}', [GekyaController::class, 'update'])->name('profiles.gekya.update');
+Route::delete('/gekya/{gekya}', [GekyaController::class, 'destroy'])->name('profiles.gekya.destroy');
 Route::get('/anonim', [AnonimController::class, 'index'])->name('profiles.anonim');

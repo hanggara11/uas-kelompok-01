@@ -14,6 +14,7 @@
         * { box-sizing: border-box; }
         body { min-height: 100vh; margin: 0; padding: 32px 18px; }
         .page { width: min(100%, 760px); margin: 0 auto; }
+        body.gekya-body .page { width: min(100%, 1040px); }
         .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
         .brand { font-size: 14px; font-weight: 800; letter-spacing: .12em; color: #34446a; }
         nav { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -28,14 +29,32 @@
         .detail { min-height: 82px; padding: 16px; border: 1px solid #e9edf4; border-radius: 14px; background: #f9faff; }
         .detail span { display: block; margin-bottom: 8px; color: #7a8497; font-size: 12px; font-weight: 700; }
         .detail strong { color: #28334a; font-size: 14px; font-weight: 650; }
+        .crud-panel { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e9edf4; }
+        .crud-panel h2 { margin: 0 0 16px; font-size: 20px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .form-grid label { color: #69758b; font-size: 13px; font-weight: 700; }
+        .form-grid input, .form-grid select, .form-grid textarea { width: 100%; margin-top: 7px; padding: 11px 12px; border: 1px solid #dce3ef; border-radius: 10px; background: #fff; color: #28334a; font: inherit; }
+        .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { border-color: #6879de; outline: 3px solid #edf0ff; }
+        .full-width { grid-column: 1 / -1; }
+        .actions { display: flex; gap: 8px; margin-top: 16px; }
+        .button { padding: 10px 14px; border: 0; border-radius: 10px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 800; }
+        .button.primary { background: #6678e8; color: #fff; }
+        .button.danger { background: #fff0f0; color: #b53b3b; }
+        .alert { margin-bottom: 18px; padding: 12px 14px; border-radius: 10px; background: #edf8f2; color: #247246; }
+        .alert-error { background: #fff0f0; color: #a83b3b; }
+        .alert ul { margin: 0; padding-left: 18px; }
         .footer { margin-top: 20px; color: #8992a3; font-size: 12px; text-align: center; }
         @media (max-width: 520px) {
             .topbar { align-items: flex-start; flex-direction: column; }
             .details { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: 1; }
+            .actions { flex-direction: column; }
         }
     </style>
+    @stack('styles')
 </head>
-<body>
+<body class="@yield('body-class')">
     <div class="page">
         <header class="topbar">
             <div class="brand">BIODATA</div>
@@ -48,7 +67,7 @@
 
         @yield('content')
 
-        <footer class="footer">Dibuat dengan Laravel · Data ditampilkan tanpa database</footer>
+        <footer class="footer">Profil biodata · Dikelola dengan Laravel</footer>
     </div>
 </body>
 </html>
