@@ -12,8 +12,14 @@ class ProfileController extends Controller
             'profile' => [
                 'name' => 'Hanggara',
                 'initial' => 'H',
-                'description' => 'Halaman biodata Hanggara.',
-                'details' => $this->emptyDetails(),
+                'description' => 'Mahasiswa UHN yang menyukai olahraga bulu tangkis.',
+                'details' => [
+                    'Tanggal lahir' => '29 September 2006',
+                    'Jenis kelamin' => 'Laki-laki',
+                    'Alamat' => 'Tidak dicantumkan',
+                    'Pendidikan' => 'Mahasiswa UHN',
+                    'Hobi' => 'Bulu tangkis',
+                ],
             ],
         ]);
     }

@@ -17,10 +17,22 @@ class ExampleTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_profile_pages_render_without_database_data(): void
+    public function test_hanggara_profile_displays_the_provided_biodata(): void
+    {
+        $this->get('/hanggara')
+            ->assertOk()
+            ->assertSeeText('Hanggara')
+            ->assertSeeText('29 September 2006')
+            ->assertSeeText('Laki-laki')
+            ->assertSeeText('Mahasiswa UHN')
+            ->assertSeeText('Bulu tangkis')
+            ->assertSeeText('Tidak dicantumkan')
+            ->assertDontSeeText('Belum diisi');
+    }
+
+    public function test_other_profile_pages_still_render_without_database_data(): void
     {
         foreach ([
-            '/hanggara' => 'Hanggara',
             '/gekya' => 'Gekya',
             '/anonim' => 'Anonim',
         ] as $path => $name) {
