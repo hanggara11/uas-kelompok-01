@@ -3,16 +3,9 @@
 use App\Http\Controllers\HanggaraController;
 use App\Http\Controllers\GekyaController;
 use App\Http\Controllers\AnonimController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-<<<<<<< HEAD
-Route::controller(ProfileController::class)->group(function () {
-    Route::get('/', 'hanggara')->name('profiles.home');
-    Route::get('/hanggara', 'hanggara')->name('profiles.hanggara');
-    Route::get('/gekya', 'gekya')->name('profiles.gekya');
-    Route::get('/anonim', 'anonim')->name('profiles.anonim');
-});
-=======
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -24,9 +17,7 @@ Route::controller(ProfileController::class)->group(function () {
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [ProfileController::class, 'hanggara'])->name('profiles.home');
 
 Route::get('/hanggara', [HanggaraController::class, 'index'])->name('profiles.hanggara');
 Route::get('/gekya', [GekyaController::class, 'index'])->name('profiles.gekya');
@@ -34,4 +25,3 @@ Route::post('/gekya', [GekyaController::class, 'store'])->name('profiles.gekya.s
 Route::put('/gekya/{gekya}', [GekyaController::class, 'update'])->name('profiles.gekya.update');
 Route::delete('/gekya/{gekya}', [GekyaController::class, 'destroy'])->name('profiles.gekya.destroy');
 Route::get('/anonim', [AnonimController::class, 'index'])->name('profiles.anonim');
->>>>>>> 02d07eccdb8f44ba5b5e7409321def18ecfd61ff
