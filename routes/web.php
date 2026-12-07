@@ -3,7 +3,6 @@
 use App\Http\Controllers\HanggaraController;
 use App\Http\Controllers\GekyaController;
 use App\Http\Controllers\AnonimController;
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,9 +16,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', [ProfileController::class, 'hanggara'])->name('profiles.home');
+Route::get('/', [HanggaraController::class, 'index'])->name('profiles.home');
 
 Route::get('/hanggara', [HanggaraController::class, 'index'])->name('profiles.hanggara');
+Route::post('/hanggara', [HanggaraController::class, 'store'])->name('profiles.hanggara.store');
+Route::put('/hanggara/{hanggaraProfile}', [HanggaraController::class, 'update'])->name('profiles.hanggara.update');
+Route::delete('/hanggara/{hanggaraProfile}', [HanggaraController::class, 'destroy'])->name('profiles.hanggara.destroy');
 Route::get('/gekya', [GekyaController::class, 'index'])->name('profiles.gekya');
 Route::post('/gekya', [GekyaController::class, 'store'])->name('profiles.gekya.store');
 Route::put('/gekya/{gekya}', [GekyaController::class, 'update'])->name('profiles.gekya.update');

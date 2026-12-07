@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Gekya;
+use App\Models\HanggaraProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -30,7 +31,44 @@ class ExampleTest extends TestCase
             ->assertSeeText('Mahasiswa UHN')
             ->assertSeeText('Bulu tangkis')
             ->assertSeeText('Tidak dicantumkan')
+            ->assertSee('Simpan Biodata')
             ->assertDontSeeText('Belum diisi');
+    }
+
+    public function test_hanggara_biodata_can_be_created_updated_and_deleted(): void
+    {
+        $this->post('/hanggara', [
+            'birth_place' => 'Jakarta',
+            'birth_date' => '2006-09-29',
+            'gender' => 'Laki-laki',
+            'address' => 'Jl. Mawar',
+            'education' => 'Mahasiswa UHN',
+            'hobby' => 'Bulu tangkis',
+        ])->assertRedirect('/hanggara');
+
+        $profile = HanggaraProfile::first();
+        $this->assertNotNull($profile);
+        $this->assertSame('Jakarta', $profile->birth_place);
+
+        $this->put("/hanggara/{$profile->id}", [
+            'birth_place' => 'Bandung',
+            'birth_date' => '2006-09-30',
+            'gender' => 'Laki-laki',
+            'address' => 'Jl. Melati',
+            'education' => 'Universitas UHN',
+            'hobby' => 'Badminton',
+        ])->assertRedirect('/hanggara');
+
+        $this->assertDatabaseHas('hanggara_profiles', [
+            'id' => $profile->id,
+            'birth_place' => 'Bandung',
+            'education' => 'Universitas UHN',
+        ]);
+
+        $this->delete("/hanggara/{$profile->id}")
+            ->assertRedirect('/hanggara');
+
+        $this->assertDatabaseMissing('hanggara_profiles', ['id' => $profile->id]);
     }
 
     public function test_other_profile_pages_still_render_without_database_data(): void
