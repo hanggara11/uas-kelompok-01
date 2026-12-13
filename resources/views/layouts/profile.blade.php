@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -236,6 +237,7 @@
                 <a href="{{ route('profiles.hanggara') }}" @if (request()->routeIs('profiles.hanggara')) aria-current="page" @endif>Hanggara</a>
                 <a href="{{ route('profiles.gekya') }}" @if (request()->routeIs('profiles.gekya')) aria-current="page" @endif>Gekya</a>
                 <a href="{{ route('profiles.anonim') }}" @if (request()->routeIs('profiles.anonim')) aria-current="page" @endif>Anonim</a>
+                <a href="{{ route('profiles.trisna') }}" @if (request()->routeIs('profiles.trisna')) aria-current="page" @endif>Trisna</a>
             </nav>
         </header>
 
